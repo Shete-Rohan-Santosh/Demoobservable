@@ -1,0 +1,99 @@
+<div class="container">
+  <div class="form-header">
+    <button class="btn btn-back" (click)="goBack()">← Back to List</button>
+    <h1>{{ pageTitle }}</h1>
+  </div>
+
+  <div *ngIf="loading && isEditMode" class="loading">Loading invoice details...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form *ngIf="!loading" #payableForm="ngForm" (ngSubmit)="onSubmit()" class="payable-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="vendorName">Vendor Name *</label>
+        <input
+          type="text"
+          id="vendorName"
+          name="vendorName"
+          [(ngModel)]="payable.vendorName"
+          required
+          placeholder="Enter vendor name"
+          class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="invoiceNumber">Invoice Number *</label>
+        <input
+          type="text"
+          id="invoiceNumber"
+          name="invoiceNumber"
+          [(ngModel)]="payable.invoiceNumber"
+          required
+          placeholder="e.g., INV-2025-001"
+          class="form-control">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="amount">Amount (₹) *</label>
+        <input
+          type="number"
+          id="amount"
+          name="amount"
+          [(ngModel)]="payable.amount"
+          required
+          min="0"
+          step="0.01"
+          placeholder="Enter amount"
+          class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="dueDate">Due Date *</label>
+        <input
+          type="date"
+          id="dueDate"
+          name="dueDate"
+          [(ngModel)]="payable.dueDate"
+          required
+          class="form-control">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <select
+          id="status"
+          name="status"
+          [(ngModel)]="payable.status"
+          required
+          class="form-control">
+          <option value="Pending">Pending</option>
+          <option value="Paid">Paid</option>
+          <option value="Overdue">Overdue</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="payable.description"
+          placeholder="Enter description (optional)"
+          rows="3"
+          class="form-control"></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-cancel" (click)="goBack()">Cancel</button>
+      <button
+        type="submit"
+        class="btn btn-submit"
+        [disabled]="!payableForm.form.valid || loading">
+        {{ loading ? 'Saving...' : (isEditMode ? 'Update Invoice' : 'Create Invoice') }}
+      </button>
+    </div>
+  </form>
+</div>
+

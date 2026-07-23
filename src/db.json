@@ -2,33 +2,102 @@
   "Movies": [
     {
       "id": "101",
-      "name": "xyz",
-      "date": "12-5-24",
-      "collection": 500
+      "mname": "xyz",
+      "mdate": "12-5-24",
+      "mcollection": 500
     },
     {
       "id": "102",
-      "name": "pqr",
-      "date": "12-5-24",
-      "collection": 5000
+      "mname": "pqr",
+      "mdate": "12-5-24",
+      "mcollection": 5000
     },
     {
-      "id": "101",
-      "name": "nml",
-      "date": "12-5-24",
-      "collection": 50000
+      "id": "103",
+      "mname": "nml",
+      "mdate": "12-5-24",
+      "mcollection": 50000
     },
     {
-      "id": 104,
-      "name": "Rawadi",
-      "date": "23-3-25",
-      "collection": 4000
-    },
-    {
-      "id": 104,
-      "name": "Rawadi",
-      "date": "23-3-25",
-      "collection": 4000
+      "id": "104",
+      "mname": "Rawadi",
+      "mdate": "23-3-25",
+      "mcollection": 4000
     }
-  ]
+  ],
+  "accountPayable": [
+    {
+      "id": "1",
+      "vendorName": "TechSolutions India Pvt Ltd",
+      "invoiceNumber": "INV-2025-001",
+      "amount": 125000,
+      "dueDate": "2025-03-15",
+      "status": "Pending",
+      "description": "Software development services - Q1 2025"
+    },
+    {
+      "id": "2",
+      "vendorName": "Global Logistics Corp",
+      "invoiceNumber": "INV-2025-002",
+      "amount": 45000,
+      "dueDate": "2025-02-28",
+      "status": "Overdue",
+      "description": "Shipping and logistics charges - January"
+    },
+    {
+      "id": "3",
+      "vendorName": "Office Supplies Co.",
+      "invoiceNumber": "INV-2025-003",
+      "amount": 12500,
+      "dueDate": "2025-03-10",
+      "status": "Paid",
+      "description": "Annual office supplies procurement"
+    },
+    {
+      "id": "4",
+      "vendorName": "CloudHost Pro Services",
+      "invoiceNumber": "INV-2025-004",
+      "amount": 89000,
+      "dueDate": "2025-03-25",
+      "status": "Pending",
+      "description": "Cloud infrastructure hosting - March 2025"
+    },
+    {
+      "id": "5",
+      "vendorName": "Consultancy Group LLC",
+      "invoiceNumber": "INV-2025-005",
+      "amount": 200000,
+      "dueDate": "2025-01-31",
+      "status": "Overdue",
+      "description": "Business process consulting engagement"
+    },
+    {
+      "id": "6",
+      "vendorName": "Green Energy Solutions",
+      "invoiceNumber": "INV-2025-006",
+      "amount": 67500,
+      "dueDate": "2025-04-05",
+      "status": "Pending",
+      "description": "Solar panel installation - Phase 2"
+    },
+    {
+      "id": "7",
+      "vendorName": "Legal Advisors & Associates",
+      "invoiceNumber": "INV-2025-007",
+      "amount": 35000,
+      "dueDate": "2025-02-15",
+      "status": "Paid",
+      "description": "Legal retainer fee - February 2025"
+    },
+    {
+      "id": "8",
+      "vendorName": "IT Hardware Emporium",
+      "invoiceNumber": "INV-2025-008",
+      "amount": 155000,
+      "dueDate": "2025-03-30",
+      "status": "Pending",
+      "description": "Server and networking equipment upgrade"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

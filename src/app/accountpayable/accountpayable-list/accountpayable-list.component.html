@@ -1,0 +1,122 @@
+<div class="container">
+  <div class="header">
+    <h1>Accounts Payable</h1>
+    <div class="header-actions">
+      <button (click)="exportToCsv()" class="btn btn-export" title="Export to CSV">
+        📥 Export CSV
+      </button>
+      <a routerLink="/account-payable/new" class="btn btn-primary">+ Add New Invoice</a>
+    </div>
+  </div>
+
+  <!-- Dashboard Summary Cards -->
+  <div class="dashboard-cards" *ngIf="!loading && !error">
+    <div class="card card-total">
+      <div class="card-icon">📋</div>
+      <div class="card-info">
+        <span class="card-label">Total Invoices</span>
+        <span class="card-value">{{ totalCount }}</span>
+      </div>
+    </div>
+    <div class="card card-pending">
+      <div class="card-icon">⏳</div>
+      <div class="card-info">
+        <span class="card-label">Pending Amount</span>
+        <span class="card-value">₹{{ totalPendingAmount | number }}</span>
+      </div>
+    </div>
+    <div class="card card-overdue">
+      <div class="card-icon">⚠️</div>
+      <div class="card-info">
+        <span class="card-label">Overdue Amount</span>
+        <span class="card-value">₹{{ totalOverdueAmount | number }}</span>
+      </div>
+    </div>
+    <div class="card card-paid">
+      <div class="card-icon">✅</div>
+      <div class="card-info">
+        <span class="card-label">Paid Amount</span>
+        <span class="card-value">₹{{ totalPaidAmount | number }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading records...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Search & Filter Bar -->
+  <div class="search-filter-bar" *ngIf="!loading && !error && payables.length > 0">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Search by vendor name or invoice #..."
+        [(ngModel)]="searchTerm"
+        class="search-input">
+    </div>
+    <div class="filter-box">
+      <label for="statusFilter">Status:</label>
+      <select
+        id="statusFilter"
+        [(ngModel)]="statusFilter"
+        class="filter-select">
+        <option value="All">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Paid">Paid</option>
+        <option value="Overdue">Overdue</option>
+      </select>
+    </div>
+    <div class="result-count" *ngIf="payables.length > 0">
+      Showing {{ sortedPayables.length }} of {{ payables.length }} records
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && payables.length === 0" class="empty">
+    No payable records found. Click "Add New Invoice" to create one.
+  </div>
+
+  <div *ngIf="!loading && !error && payables.length > 0 && sortedPayables.length === 0" class="empty">
+    No records match your search/filter criteria.
+  </div>
+
+  <table *ngIf="!loading && !error && sortedPayables.length > 0" class="payable-table">
+    <thead>
+      <tr>
+        <th class="sortable" (click)="sort('invoiceNumber')">
+          Invoice # <span class="sort-indicator">{{ getSortIndicator('invoiceNumber') }}</span>
+        </th>
+        <th class="sortable" (click)="sort('vendorName')">
+          Vendor Name <span class="sort-indicator">{{ getSortIndicator('vendorName') }}</span>
+        </th>
+        <th class="sortable amount-th" (click)="sort('amount')">
+          Amount (₹) <span class="sort-indicator">{{ getSortIndicator('amount') }}</span>
+        </th>
+        <th class="sortable" (click)="sort('dueDate')">
+          Due Date <span class="sort-indicator">{{ getSortIndicator('dueDate') }}</span>
+        </th>
+        <th class="sortable" (click)="sort('status')">
+          Status <span class="sort-indicator">{{ getSortIndicator('status') }}</span>
+        </th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let payable of sortedPayables">
+        <td>{{ payable.invoiceNumber }}</td>
+        <td>{{ payable.vendorName }}</td>
+        <td class="amount">{{ payable.amount | number }}</td>
+        <td>{{ payable.dueDate | date:'mediumDate' }}</td>
+        <td>
+          <span class="status-badge {{ getStatusClass(payable.status) }}">
+            {{ payable.status }}
+          </span>
+        </td>
+        <td class="actions">
+          <a [routerLink]="['/account-payable/edit', payable.id]" class="btn btn-sm btn-edit">Edit</a>
+          <button (click)="deletePayable(payable.id)" class="btn btn-sm btn-delete">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
